@@ -1,0 +1,86 @@
+{
+  "dcat-ap-vl": {
+    "profile": [
+      "DCAT-AP-VL-SHACL.ttl"
+    ],
+    "property_shapes": 120,
+    "bands": {
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 24,
+      "fallback": 0,
+      "discouraged": 79,
+      "none": 17
+    },
+    "best_widgets": {
+      "shui:InstancesSelectEditor": 57,
+      "shui:TextFieldEditor": 27,
+      "shui:TextFieldWithLangEditor": 16,
+      "shui:DateTimePickerEditor": 3
+    },
+    "normalization": {
+      "cast_min": 0,
+      "cast_max": 0,
+      "dropped_max_n": 48
+    },
+    "data_only_scores_not_evaluated": 22,
+    "failed_shapes": []
+  },
+  "dcat-ap-eu": {
+    "profile": [
+      "dcat-ap-SHACL.ttl",
+      "ranges.ttl"
+    ],
+    "property_shapes": 136,
+    "bands": {
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 3,
+      "fallback": 0,
+      "discouraged": 123,
+      "none": 10
+    },
+    "best_widgets": {
+      "shui:InstancesSelectEditor": 85,
+      "shui:TextFieldEditor": 38,
+      "shui:NumberFieldEditor": 3
+    },
+    "normalization": {
+      "cast_min": 0,
+      "cast_max": 0,
+      "dropped_max_n": 0
+    },
+    "data_only_scores_not_evaluated": 22,
+    "failed_shapes": []
+  },
+  "dcat-ap-nl": {
+    "profile": [
+      "dcat-ap-nl-SHACL-klassebereik-codelijsten.ttl",
+      "dcat-ap-nl-SHACL-klassebereik.ttl",
+      "dcat-ap-nl-SHACL.ttl"
+    ],
+    "property_shapes": 42,
+    "bands": {
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 0,
+      "fallback": 0,
+      "discouraged": 21,
+      "none": 21
+    },
+    "best_widgets": {
+      "shui:InstancesSelectEditor": 18,
+      "shui:TextFieldEditor": 3
+    },
+    "normalization": {
+      "cast_min": 0,
+      "cast_max": 0,
+      "dropped_max_n": 0
+    },
+    "data_only_scores_not_evaluated": 22,
+    "failed_shapes": []
+  }
+}

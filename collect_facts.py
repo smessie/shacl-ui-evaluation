@@ -23,7 +23,7 @@ REPO = "w3c/data-shapes"
 UNITS = [
     "issues", "PRs", "pull requests", "participants", "meetings", "calls",
     "editors", "viewers", "widgets", "widget scores", "accept matchers",
-    "matcher shapes", "node shapes", "property shapes",
+    "matcher shapes", "node shapes", "property shapes", "property UI components", "components",
 ]
 
 

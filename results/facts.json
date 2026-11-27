@@ -15,24 +15,62 @@
   "accept_matchers": 4,
   "matcher_shapes": 60,
   "_units": [
-    "issues",
     "PRs",
-    "pull requests",
-    "participants",
-    "meetings",
-    "calls",
-    "editors",
-    "viewers",
-    "widgets",
-    "widget scores",
     "accept matchers",
+    "calls",
+    "components",
+    "editors",
+    "issues",
     "matcher shapes",
+    "meetings",
     "node shapes",
-    "property shapes"
+    "participants",
+    "property UI components",
+    "property shapes",
+    "pull requests",
+    "viewers",
+    "widget scores",
+    "widgets"
   ],
   "_methods": {
     "participants": "distinct GitHub logins (excluding bots) that authored, commented on or reviewed an issue or PR labelled UI in w3c/data-shapes",
     "tf_meetings": "dated minutes files ui-tf/meetings/YYYY-MM-DD.md on the agenda branch",
     "matcher_shapes": "sh:NodeShape instances in the widget files and score-shapes.ttl (score-validator.ttl excluded)"
-  }
+  },
+  "eval": {
+    "dcat-ap-vl": {
+      "property_ui_components": 120,
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 24,
+      "fallback": 0,
+      "discouraged": 79,
+      "none": 17,
+      "dropped_max_n": 48
+    },
+    "dcat-ap-eu": {
+      "property_ui_components": 136,
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 3,
+      "fallback": 0,
+      "discouraged": 123,
+      "none": 10,
+      "dropped_max_n": 0
+    },
+    "dcat-ap-nl": {
+      "property_ui_components": 42,
+      "declared": 0,
+      "native": 0,
+      "strong": 0,
+      "constraint": 0,
+      "fallback": 0,
+      "discouraged": 21,
+      "none": 21,
+      "dropped_max_n": 0
+    }
+  },
+  "data_only_scores": 22
 }

@@ -1,0 +1,24 @@
+{
+  "profile": [
+    "dcat-ap-nl-SHACL-klassebereik-codelijsten.ttl",
+    "dcat-ap-nl-SHACL-klassebereik.ttl",
+    "dcat-ap-nl-SHACL.ttl"
+  ],
+  "property_shapes": 42,
+  "bands": {
+    "declared": 0,
+    "native": 0,
+    "strong": 0,
+    "constraint": 0,
+    "fallback": 0,
+    "discouraged": 21,
+    "none": 21
+  },
+  "normalization": {
+    "cast_min": 0,
+    "cast_max": 0,
+    "dropped_max_n": 0
+  },
+  "data_only_scores_not_evaluated": 22,
+  "failed_shapes": []
+}

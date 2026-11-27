@@ -1,0 +1,23 @@
+{
+  "profile": [
+    "dcat-ap-SHACL.ttl",
+    "ranges.ttl"
+  ],
+  "property_shapes": 136,
+  "bands": {
+    "declared": 0,
+    "native": 0,
+    "strong": 0,
+    "constraint": 3,
+    "fallback": 0,
+    "discouraged": 123,
+    "none": 10
+  },
+  "normalization": {
+    "cast_min": 0,
+    "cast_max": 0,
+    "dropped_max_n": 0
+  },
+  "data_only_scores_not_evaluated": 22,
+  "failed_shapes": []
+}
