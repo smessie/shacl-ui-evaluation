@@ -25,14 +25,17 @@
       "dropped_max_n": 48
     },
     "data_only_scores_not_evaluated": 22,
-    "failed_shapes": []
+    "failed_shapes": [],
+    "dangling_property_shapes": [],
+    "validation_errors": 0,
+    "ill_typed_literals": 1
   },
   "dcat-ap-eu": {
     "profile": [
       "dcat-ap-SHACL.ttl",
       "ranges.ttl"
     ],
-    "property_shapes": 136,
+    "property_shapes": 131,
     "bands": {
       "declared": 0,
       "native": 0,
@@ -40,7 +43,7 @@
       "constraint": 3,
       "fallback": 0,
       "discouraged": 123,
-      "none": 10
+      "none": 5
     },
     "best_widgets": {
       "shui:InstancesSelectEditor": 85,
@@ -53,7 +56,16 @@
       "dropped_max_n": 0
     },
     "data_only_scores_not_evaluated": 22,
-    "failed_shapes": []
+    "failed_shapes": [],
+    "dangling_property_shapes": [
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DatasetShape/4918ff7a6c1c4b0eea6403dca4b992b87ee1f4ab",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DatasetShape/95c69c99a1e3ade043911b51b942f206dea0e68d",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DistributionShape/653804840386e33525b3d39d205c174780be414b",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DistributionShape/a07d6e7a0a1790b89a1ce7ff602cbbd9ea835282",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:RelationshipShape/b7aa98e1befa5130659568aa62e7f38575dc17c1"
+    ],
+    "validation_errors": 0,
+    "ill_typed_literals": 0
   },
   "dcat-ap-nl": {
     "profile": [
@@ -81,6 +93,9 @@
       "dropped_max_n": 0
     },
     "data_only_scores_not_evaluated": 22,
-    "failed_shapes": []
+    "failed_shapes": [],
+    "dangling_property_shapes": [],
+    "validation_errors": 0,
+    "ill_typed_literals": 0
   }
 }

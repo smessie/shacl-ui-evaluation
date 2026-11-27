@@ -10,7 +10,6 @@ import argparse
 import json
 import re
 import subprocess
-from datetime import date
 from pathlib import Path
 
 from rdflib import Graph, Namespace
@@ -58,9 +57,22 @@ def first_meeting(names: list[str]) -> str:
     return _meeting_dates(names)[0]
 
 
-def _gh_count(query: str) -> int:
+def search_query(query: str, until: str) -> str:
+    return f"repo:{REPO} {query} created:<={until}"
+
+
+def eval_facts(summary: dict) -> dict:
+    """Per-profile evaluation numbers for the paper, generated from results/summary.json."""
+    return {
+        name: {"property_ui_components": entry["property_shapes"], **entry["bands"],
+               "dropped_max_n": entry["normalization"]["dropped_max_n"]}
+        for name, entry in summary.items()
+    }
+
+
+def _gh_count(query: str, until: str) -> int:
     out = subprocess.run(
-        ["gh", "api", "-X", "GET", "search/issues", "-f", f"q=repo:{REPO} {query}",
+        ["gh", "api", "-X", "GET", "search/issues", "-f", f"q={search_query(query, until)}",
          "--jq", ".total_count"],
         check=True, capture_output=True, text=True,
     )
@@ -81,12 +93,12 @@ query($q: String!, $after: String) {
 """
 
 
-def participants() -> int:
+def participants(until: str) -> int:
     logins: set[str] = set()
     after = None
     while True:
         cmd = ["gh", "api", "graphql", "-f", f"query={PARTICIPANTS_QUERY}",
-               "-f", f"q=repo:{REPO} label:UI"]
+               "-f", f"q={search_query('label:UI', until)}"]
         if after:
             cmd += ["-f", f"after={after}"]
         data = json.loads(subprocess.run(cmd, check=True, capture_output=True, text=True).stdout)
@@ -117,26 +129,31 @@ def main() -> None:
     parser.add_argument("--repo", type=Path, required=True, help="local w3c/data-shapes clone")
     parser.add_argument("--commit", required=True)
     parser.add_argument("--wd-url", required=True)
+    parser.add_argument("--freeze-date", required=True, help="YYYY-MM-DD; GitHub counts are bounded by it")
+    parser.add_argument("--agenda-commit", required=True, help="commit of the agenda branch to count minutes from")
+    parser.add_argument("--summary", type=Path, default=Path("results/summary.json"))
     parser.add_argument("--widgets", type=Path, default=Path("widgets"))
     parser.add_argument("--out", type=Path, default=Path("results/facts.json"))
     args = parser.parse_args()
 
     names = subprocess.run(["git", "-C", str(args.repo), "ls-tree", "-r", "--name-only",
-                            "origin/agenda", "ui-tf/meetings/"],
+                            args.agenda_commit, "ui-tf/meetings/"],
                            check=True, capture_output=True, text=True).stdout.splitlines()
     facts = json.loads(args.out.read_text()) if args.out.exists() else {}
     facts.update({
-        "freeze_date": date.today().isoformat(),
+        "freeze_date": args.freeze_date,
+        "agenda_commit": args.agenda_commit,
         "freeze_commit": args.commit,
         "wd_url": args.wd_url,
-        "ui_issues": _gh_count("label:UI is:issue"),
-        "ui_prs": _gh_count("label:UI is:pr"),
-        "ui_prs_merged": _gh_count("label:UI is:pr is:merged"),
-        "participants": participants(),
+        "ui_issues": _gh_count("label:UI is:issue", args.freeze_date),
+        "ui_prs": _gh_count("label:UI is:pr", args.freeze_date),
+        "ui_prs_merged": _gh_count("label:UI is:pr is:merged", args.freeze_date),
+        "participants": participants(args.freeze_date),
         "tf_meetings": count_meetings(names),
         "first_meeting": first_meeting(names),
         "editors_count": spec_editors(args.repo, args.commit),
         **count_widgets(args.widgets),
+        "eval": eval_facts(json.loads(args.summary.read_text())) if args.summary.exists() else {},
         "_units": UNITS,
         "_methods": {
             "participants": "distinct GitHub logins (excluding bots) that authored, "

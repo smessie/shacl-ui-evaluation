@@ -27,3 +27,17 @@ def test_meeting_count_ignores_notes_and_template():
 def test_first_meeting_is_earliest_date():
     names = ["ui-tf/meetings/2026-01-06.md", "ui-tf/meetings/2025-08-19.md"]
     assert first_meeting(names) == "2025-08-19"
+
+
+def test_eval_facts_generated_from_summary():
+    from collect_facts import eval_facts
+    summary = {"dcat-ap-x": {"property_shapes": 3, "bands": {"constraint": 1, "none": 2},
+                             "normalization": {"dropped_max_n": 4}}}
+    assert eval_facts(summary) == {"dcat-ap-x": {"property_ui_components": 3, "constraint": 1,
+                                                 "none": 2, "dropped_max_n": 4}}
+
+
+def test_search_query_is_bounded_by_freeze_date():
+    from collect_facts import search_query
+    assert search_query("label:UI is:issue", "2026-11-27") == \
+        "repo:w3c/data-shapes label:UI is:issue created:<=2026-11-27"

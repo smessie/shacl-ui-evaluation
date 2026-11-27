@@ -15,22 +15,22 @@
   "accept_matchers": 4,
   "matcher_shapes": 60,
   "_units": [
-    "PRs",
-    "accept matchers",
-    "calls",
-    "components",
-    "editors",
     "issues",
-    "matcher shapes",
-    "meetings",
-    "node shapes",
-    "participants",
-    "property UI components",
-    "property shapes",
+    "PRs",
     "pull requests",
+    "participants",
+    "meetings",
+    "calls",
+    "editors",
     "viewers",
+    "widgets",
     "widget scores",
-    "widgets"
+    "accept matchers",
+    "matcher shapes",
+    "node shapes",
+    "property shapes",
+    "property UI components",
+    "components"
   ],
   "_methods": {
     "participants": "distinct GitHub logins (excluding bots) that authored, commented on or reviewed an issue or PR labelled UI in w3c/data-shapes",
@@ -50,14 +50,14 @@
       "dropped_max_n": 48
     },
     "dcat-ap-eu": {
-      "property_ui_components": 136,
+      "property_ui_components": 131,
       "declared": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,
       "fallback": 0,
       "discouraged": 123,
-      "none": 10,
+      "none": 5,
       "dropped_max_n": 0
     },
     "dcat-ap-nl": {
@@ -72,5 +72,6 @@
       "dropped_max_n": 0
     }
   },
-  "data_only_scores": 22
+  "data_only_scores": 22,
+  "agenda_commit": "d460d9e18a993e0b8131cd6dbf844c3e341fbcff"
 }

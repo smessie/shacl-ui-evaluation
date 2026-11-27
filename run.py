@@ -10,7 +10,7 @@ import logging
 from collections import Counter
 from pathlib import Path
 
-from rdflib import Graph
+from rdflib import Graph, Literal
 from rdflib.namespace import SH
 
 from shacl_ui_eval.normalize import normalize_counts
@@ -19,7 +19,8 @@ from shacl_ui_eval.scoring import (
     load_scoring_graph, prepare_shapes, property_shapes,
 )
 
-# rdflib logs a traceback for every ill-typed literal such as "n"^^xsd:integer
+# rdflib logs a traceback for every ill-typed literal such as "n"^^xsd:integer;
+# these are counted in summary.json ("ill_typed_literals") instead of logged
 logging.getLogger("rdflib.term").setLevel(logging.CRITICAL)
 
 BANDS = ["declared", "native", "strong", "constraint", "fallback", "discouraged", "none"]
@@ -35,14 +36,18 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
     shapes = Graph()
     for profile in profiles:
         shapes.parse(profile)
+    ill_typed = sum(1 for o in set(shapes.objects()) if isinstance(o, Literal) and o.ill_typed)
     report = {"cast_min": 0, "cast_max": 0, "dropped_max_n": 0}
     if normalize:
         shapes, report = normalize_counts(shapes)
     shapes = prepare_shapes(aggregate_property_shapes(shapes))
     validator = _Validator(shapes, scoring)
 
-    rows, failed = [], []
+    rows, failed, dangling = [], [], []
     for prop in property_shapes(shapes):
+        if (prop, SH.path, None) not in shapes:
+            dangling.append(str(prop))
+            continue
         try:
             result = candidates(prop, shapes, scoring, validator)
         except Exception as error:
@@ -74,6 +79,9 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
         "normalization": report,
         "data_only_scores_not_evaluated": data_only_scores(scoring),
         "failed_shapes": failed,
+        "dangling_property_shapes": dangling,
+        "validation_errors": validator.errors,
+        "ill_typed_literals": ill_typed,
     }
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}

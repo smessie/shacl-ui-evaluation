@@ -20,5 +20,8 @@
     "dropped_max_n": 0
   },
   "data_only_scores_not_evaluated": 22,
-  "failed_shapes": []
+  "failed_shapes": [],
+  "dangling_property_shapes": [],
+  "validation_errors": 0,
+  "ill_typed_literals": 0
 }

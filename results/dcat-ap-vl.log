@@ -18,5 +18,8 @@
     "dropped_max_n": 48
   },
   "data_only_scores_not_evaluated": 22,
-  "failed_shapes": []
+  "failed_shapes": [],
+  "dangling_property_shapes": [],
+  "validation_errors": 0,
+  "ill_typed_literals": 1
 }

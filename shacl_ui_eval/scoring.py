@@ -78,6 +78,7 @@ class _Validator:
         self.scoring = scoring
         self.nodes = set(property_shapes(shapes))
         self.failing: dict[Node, set[Node]] = {}
+        self.errors = 0
 
     def conforms(self, focus: Node, shape: Node) -> bool:
         if (focus, None, None) not in self.shapes:
@@ -98,6 +99,7 @@ class _Validator:
             _, report, _ = validate(self.shapes, shacl_graph=shapes_graph, inplace=True)
         except Exception as error:  # malformed shapes: warn and treat as not conforming
             log.warning("validation against %s failed: %s", shape, error)
+            self.errors += 1
             return set(self.nodes)
         return {
             report.value(result, SH.focusNode)

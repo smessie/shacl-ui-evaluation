@@ -41,3 +41,34 @@ def test_evaluate_profile_writes_csv_and_summary(tmp_path):
     assert summary["normalization"] == {"cast_min": 0, "cast_max": 1, "dropped_max_n": 1}
     assert sum(summary["bands"].values()) == 2
     assert summary["failed_shapes"] == []
+
+
+def test_dangling_property_shapes_are_reported_not_scored(tmp_path):
+    profile = tmp_path / "d.ttl"
+    profile.write_text("""
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S sh:property ex:missing , [ sh:path ex:a ; sh:minCount 1 ] .
+""")
+    entry = evaluate_profile(WIDGETS, [profile], "dangling", tmp_path)
+    assert entry["property_shapes"] == 1
+    assert entry["dangling_property_shapes"] == ["http://example.org/missing"]
+
+
+def test_validation_errors_are_counted(tmp_path, monkeypatch):
+    import shacl_ui_eval.scoring as scoring
+
+    def broken(*args, **kwargs):
+        raise ValueError("malformed")
+    monkeypatch.setattr(scoring, "validate", broken)
+    profile = tmp_path / "e.ttl"
+    profile.write_text(PROFILE)
+    entry = evaluate_profile(WIDGETS, [profile], "errors", tmp_path)
+    assert entry["validation_errors"] > 0
+
+
+def test_ill_typed_literals_are_counted(tmp_path):
+    profile = tmp_path / "i.ttl"
+    profile.write_text(PROFILE.replace('sh:maxCount "n"', 'sh:maxCount "n"^^xsd:integer'))
+    entry = evaluate_profile(WIDGETS, [profile], "illtyped", tmp_path)
+    assert entry["ill_typed_literals"] == 1
