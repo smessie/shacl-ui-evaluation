@@ -1,0 +1,38 @@
+{
+  "freeze_date": "2026-11-27",
+  "freeze_commit": "b59a977a336fd7e99a1312318923fc2ceaca7ba8",
+  "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261120/",
+  "ui_issues": 102,
+  "ui_prs": 65,
+  "ui_prs_merged": 43,
+  "participants": 32,
+  "tf_meetings": 64,
+  "first_meeting": "2025-08-19",
+  "editors_count": 4,
+  "widgets_editors": 16,
+  "widgets_viewers": 10,
+  "widget_scores": 71,
+  "accept_matchers": 4,
+  "matcher_shapes": 60,
+  "_units": [
+    "issues",
+    "PRs",
+    "pull requests",
+    "participants",
+    "meetings",
+    "calls",
+    "editors",
+    "viewers",
+    "widgets",
+    "widget scores",
+    "accept matchers",
+    "matcher shapes",
+    "node shapes",
+    "property shapes"
+  ],
+  "_methods": {
+    "participants": "distinct GitHub logins (excluding bots) that authored, commented on or reviewed an issue or PR labelled UI in w3c/data-shapes",
+    "tf_meetings": "dated minutes files ui-tf/meetings/YYYY-MM-DD.md on the agenda branch",
+    "matcher_shapes": "sh:NodeShape instances in the widget files and score-shapes.ttl (score-validator.ttl excluded)"
+  }
+}
