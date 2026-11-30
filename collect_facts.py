@@ -93,6 +93,13 @@ query($q: String!, $after: String) {
 """
 
 
+BOTS = {"Copilot", "copilot-pull-request-reviewer", "copilot-swe-agent"}
+
+
+def is_bot(login: str) -> bool:
+    return login.endswith("[bot]") or login in BOTS
+
+
 def participants(until: str) -> int:
     logins: set[str] = set()
     after = None
@@ -113,7 +120,7 @@ def participants(until: str) -> int:
         if not search["pageInfo"]["hasNextPage"]:
             break
         after = search["pageInfo"]["endCursor"]
-    return len({login for login in logins if not login.endswith("[bot]") and login != "Copilot"})
+    return len({login for login in logins if not is_bot(login)})
 
 
 def spec_editors(repo: Path, commit: str) -> int:

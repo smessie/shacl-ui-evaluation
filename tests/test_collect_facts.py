@@ -41,3 +41,11 @@ def test_search_query_is_bounded_by_freeze_date():
     from collect_facts import search_query
     assert search_query("label:UI is:issue", "2026-11-27") == \
         "repo:w3c/data-shapes label:UI is:issue created:<=2026-11-27"
+
+
+def test_bots_are_not_participants():
+    from collect_facts import is_bot
+    assert is_bot("dependabot[bot]")
+    assert is_bot("Copilot")
+    assert is_bot("copilot-pull-request-reviewer")
+    assert not is_bot("smessie")
