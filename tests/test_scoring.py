@@ -48,8 +48,14 @@ def test_single_line_false_rejects_text_field(scoring):
     assert SHUI.TextFieldEditor not in widgets
 
 
-def test_declared_editor_scores_40(scoring):
-    assert run(scoring, "shui:editor shui:TextFieldEditor")[0] == (SHUI.TextFieldEditor, 40)
+def test_declared_editor_is_pinned_outside_scoring(scoring):
+    # Since PR #1408, shui:editor pins a widget; no widget score refers to it.
+    assert all(score < 40 for _, score in run(scoring, "shui:editor shui:TextFieldEditor"))
+
+
+def test_accept_matcher_with_only_data_graph_shape_accepts_without_focus_node(scoring):
+    # shui:booleanEditorAcceptMatcher only has a shui:dataGraphShape (shui:isBoolean)
+    assert (SHUI.BooleanEditor, 10) in run(scoring, "sh:datatype xsd:boolean")
 
 
 def test_data_graph_only_score_never_matches_without_focus_node(scoring):
@@ -69,7 +75,6 @@ def test_one_entry_per_widget(scoring):
 
 
 def test_band_edges():
-    assert band(40) == "declared"
     assert band(30) == "native"
     assert band(20) == "strong"
     assert band(10) == "constraint"

@@ -72,3 +72,27 @@ def test_ill_typed_literals_are_counted(tmp_path):
     profile.write_text(PROFILE.replace('sh:maxCount "n"', 'sh:maxCount "n"^^xsd:integer'))
     entry = evaluate_profile(WIDGETS, [profile], "illtyped", tmp_path)
     assert entry["ill_typed_literals"] == 1
+
+
+EXTRA = """
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shui: <http://www.w3.org/ns/shacl-ui/> .
+@prefix ex: <http://example.org/proposal#> .
+ex:fallback a shui:WidgetScore ; shui:widget shui:TextFieldEditor ; shui:score 1 .
+"""
+
+
+def test_extra_scoring_files_are_added_to_the_scoring_graph(tmp_path):
+    profile = tmp_path / "p.ttl"
+    profile.write_text("""
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:property [ sh:path ex:untyped ] .
+""")
+    extra = tmp_path / "extra.ttl"
+    extra.write_text(EXTRA)
+    base = evaluate_profile(WIDGETS, [profile], "base", tmp_path)
+    proposed = evaluate_profile(WIDGETS, [profile], "proposed", tmp_path, extra_scoring=[extra])
+    assert base["bands"]["none"] == 1
+    assert proposed["bands"]["fallback"] == 1
+    assert proposed["extra_scoring"] == ["extra.ttl"]

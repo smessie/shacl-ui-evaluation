@@ -9,9 +9,9 @@ def test_widget_counts_at_freeze_commit():
     counts = count_widgets(WIDGETS)
     assert counts["widgets_editors"] == 16
     assert counts["widgets_viewers"] == 10
-    assert counts["widget_scores"] == 71
-    assert counts["accept_matchers"] == 4
-    assert counts["matcher_shapes"] == 60
+    assert counts["widget_scores"] == 45
+    assert counts["accept_matchers"] == 22
+    assert counts["matcher_shapes"] == 34
 
 
 def test_meeting_count_ignores_notes_and_template():

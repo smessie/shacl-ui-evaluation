@@ -23,7 +23,7 @@ from shacl_ui_eval.scoring import (
 # these are counted in summary.json ("ill_typed_literals") instead of logged
 logging.getLogger("rdflib.term").setLevel(logging.CRITICAL)
 
-BANDS = ["declared", "native", "strong", "constraint", "fallback", "discouraged", "none"]
+BANDS = ["native", "strong", "constraint", "fallback", "discouraged", "none"]
 
 
 def _compact(node) -> str:
@@ -31,8 +31,11 @@ def _compact(node) -> str:
     return text.replace(str(SHUI), "shui:") if text.startswith(str(SHUI)) else text
 
 
-def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, normalize: bool = True) -> dict:
+def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, normalize: bool = True,
+                     extra_scoring: list[Path] | None = None) -> dict:
     scoring = load_scoring_graph(widgets)
+    for extra in extra_scoring or []:
+        scoring.parse(extra)
     shapes = Graph()
     for profile in profiles:
         shapes.parse(profile)
@@ -73,6 +76,7 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
     bands = Counter(r["band"] for r in rows)
     entry = {
         "profile": [p.name for p in profiles],
+        "extra_scoring": [p.name for p in extra_scoring or []],
         "property_shapes": len(rows) + len(failed),
         "bands": {b: bands.get(b, 0) for b in BANDS},
         "best_widgets": dict(Counter(r["best_widget"] for r in rows if r["best_widget"]).most_common()),
@@ -97,8 +101,11 @@ def main() -> None:
     parser.add_argument("--name", required=True)
     parser.add_argument("--out", type=Path, default=Path("results"))
     parser.add_argument("--no-normalize", action="store_true")
+    parser.add_argument("--extra-scoring", type=Path, nargs="*", default=[],
+                        help="Turtle files with additional widget matchers, e.g. proposals/*.ttl")
     args = parser.parse_args()
-    entry = evaluate_profile(args.widgets, args.profile, args.name, args.out, not args.no_normalize)
+    entry = evaluate_profile(args.widgets, args.profile, args.name, args.out, not args.no_normalize,
+                             args.extra_scoring)
     print(json.dumps({k: v for k, v in entry.items() if k != "best_widgets"}, indent=2))
 
 

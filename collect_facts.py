@@ -132,6 +132,7 @@ def main() -> None:
     parser.add_argument("--freeze-date", required=True, help="YYYY-MM-DD; GitHub counts are bounded by it")
     parser.add_argument("--agenda-commit", required=True, help="commit of the agenda branch to count minutes from")
     parser.add_argument("--summary", type=Path, default=Path("results/summary.json"))
+    parser.add_argument("--proposed-summary", type=Path, default=Path("results/proposed/summary.json"))
     parser.add_argument("--widgets", type=Path, default=Path("widgets"))
     parser.add_argument("--out", type=Path, default=Path("results/facts.json"))
     args = parser.parse_args()
@@ -154,6 +155,8 @@ def main() -> None:
         "editors_count": spec_editors(args.repo, args.commit),
         **count_widgets(args.widgets),
         "eval": eval_facts(json.loads(args.summary.read_text())) if args.summary.exists() else {},
+        "eval_proposed": (eval_facts(json.loads(args.proposed_summary.read_text()))
+                          if args.proposed_summary.exists() else {}),
         "_units": UNITS,
         "_methods": {
             "participants": "distinct GitHub logins (excluding bots) that authored, "

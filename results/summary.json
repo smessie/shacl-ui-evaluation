@@ -3,9 +3,9 @@
     "profile": [
       "DCAT-AP-VL-SHACL.ttl"
     ],
+    "extra_scoring": [],
     "property_shapes": 120,
     "bands": {
-      "declared": 0,
       "native": 0,
       "strong": 0,
       "constraint": 24,
@@ -35,9 +35,9 @@
       "dcat-ap-SHACL.ttl",
       "ranges.ttl"
     ],
+    "extra_scoring": [],
     "property_shapes": 131,
     "bands": {
-      "declared": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,
@@ -73,9 +73,9 @@
       "dcat-ap-nl-SHACL-klassebereik.ttl",
       "dcat-ap-nl-SHACL.ttl"
     ],
+    "extra_scoring": [],
     "property_shapes": 42,
     "bands": {
-      "declared": 0,
       "native": 0,
       "strong": 0,
       "constraint": 0,

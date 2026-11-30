@@ -120,7 +120,11 @@ def _matches(matcher: Node, prop_shape: Node, validator: _Validator) -> bool:
 def _accepted(widget: Node, prop_shape: Node, validator: _Validator) -> bool:
     matchers = [m for m in validator.scoring.subjects(SHUI.widget, widget)
                 if (m, RDF.type, SHUI.WidgetAcceptMatcher) in validator.scoring]
-    return all(_matches(m, prop_shape, validator) for m in matchers)
+    # Accept function without a focus node: a matcher without a shui:shapesGraphShape accepts.
+    return all(
+        (m, SHUI.shapesGraphShape, None) not in validator.scoring or _matches(m, prop_shape, validator)
+        for m in matchers
+    )
 
 
 def data_only_scores(scoring: Graph) -> int:
@@ -152,8 +156,6 @@ def candidates(prop_shape: Node, shapes: Graph, scoring: Graph,
 def band(score: int | None) -> str:
     if score is None:
         return "none"
-    if score >= 40:
-        return "declared"
     if score >= 30:
         return "native"
     if score >= 20:

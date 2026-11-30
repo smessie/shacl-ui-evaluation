@@ -1,0 +1,8 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shui: <http://www.w3.org/ns/shacl-ui/> .
+@prefix ex: <http://example.org/proposal#> .
+
+ex:textFieldEditorScore10Literal a shui:WidgetScore ;
+    shui:widget shui:TextFieldEditor ;
+    shui:score 10 ;
+    shui:shapesGraphShape shui:hasNodeKindLiteralConstraint .

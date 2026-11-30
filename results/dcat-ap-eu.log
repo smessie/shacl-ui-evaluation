@@ -3,9 +3,9 @@
     "dcat-ap-SHACL.ttl",
     "ranges.ttl"
   ],
+  "extra_scoring": [],
   "property_shapes": 131,
   "bands": {
-    "declared": 0,
     "native": 0,
     "strong": 0,
     "constraint": 3,

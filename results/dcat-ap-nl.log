@@ -4,9 +4,9 @@
     "dcat-ap-nl-SHACL-klassebereik.ttl",
     "dcat-ap-nl-SHACL.ttl"
   ],
+  "extra_scoring": [],
   "property_shapes": 42,
   "bands": {
-    "declared": 0,
     "native": 0,
     "strong": 0,
     "constraint": 0,
