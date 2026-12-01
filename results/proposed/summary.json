@@ -9,19 +9,19 @@
       "c-blank-node-or-iri.ttl",
       "f-fallback.ttl"
     ],
-    "property_shapes": 120,
+    "property_shapes": 122,
     "bands": {
       "native": 0,
       "strong": 0,
       "constraint": 115,
-      "fallback": 5,
+      "fallback": 7,
       "discouraged": 0,
       "none": 0
     },
     "best_widgets": {
-      "shui:AutoCompleteEditor": 57,
-      "shui:TextFieldEditor": 32,
-      "shui:TextFieldWithLangEditor": 16,
+      "shui:AutoCompleteEditor": 58,
+      "shui:TextFieldEditor": 34,
+      "shui:TextFieldWithLangEditor": 15,
       "shui:IRIEditor": 12,
       "shui:DateTimePickerEditor": 3
     },
@@ -81,9 +81,11 @@
   },
   "dcat-ap-nl": {
     "profile": [
+      "dcat-ap-nl-SHACL-aanbevolen.ttl",
       "dcat-ap-nl-SHACL-klassebereik-codelijsten.ttl",
       "dcat-ap-nl-SHACL-klassebereik.ttl",
-      "dcat-ap-nl-SHACL.ttl"
+      "dcat-ap-nl-SHACL.ttl",
+      "dcat-ap-SHACL.ttl"
     ],
     "extra_scoring": [
       "a-class.ttl",
@@ -91,18 +93,20 @@
       "c-blank-node-or-iri.ttl",
       "f-fallback.ttl"
     ],
-    "property_shapes": 42,
+    "property_shapes": 141,
     "bands": {
       "native": 0,
       "strong": 0,
-      "constraint": 21,
-      "fallback": 21,
+      "constraint": 141,
+      "fallback": 0,
       "discouraged": 0,
       "none": 0
     },
     "best_widgets": {
-      "shui:TextFieldEditor": 24,
-      "shui:AutoCompleteEditor": 18
+      "shui:AutoCompleteEditor": 91,
+      "shui:TextFieldEditor": 40,
+      "shui:IRIEditor": 7,
+      "shui:NumberFieldEditor": 3
     },
     "normalization": {
       "cast_min": 0,
@@ -111,7 +115,10 @@
     },
     "data_only_scores_not_evaluated": 22,
     "failed_shapes": [],
-    "dangling_property_shapes": [],
+    "dangling_property_shapes": [
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DataServiceShape/dc08f4dca4377fade57f89454e3fa06a8389d314",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DataServiceShape/eb3ac4e4fdde2e2588a9502c5956060a18c5c99f"
+    ],
     "validation_errors": 0,
     "ill_typed_literals": 0
   }

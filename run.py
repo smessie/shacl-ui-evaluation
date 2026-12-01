@@ -59,7 +59,7 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
             continue
         best_widget, best_score = result[0] if result else (None, None)
         rows.append({
-            "node_shape": str(shapes.value(predicate=SH.property, object=prop)),
+            "focus": str(shapes.value(predicate=SH.property, object=prop)),
             "path": str(shapes.value(prop, SH.path)),
             "best_widget": _compact(best_widget) if best_widget else "",
             "best_score": "" if best_score is None else best_score,
@@ -69,7 +69,7 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
 
     out.mkdir(parents=True, exist_ok=True)
     with (out / f"{name}.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["node_shape"])
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["focus"])
         writer.writeheader()
         writer.writerows(rows)
 

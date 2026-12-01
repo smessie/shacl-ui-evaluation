@@ -4,19 +4,19 @@
       "DCAT-AP-VL-SHACL.ttl"
     ],
     "extra_scoring": [],
-    "property_shapes": 120,
+    "property_shapes": 122,
     "bands": {
       "native": 0,
       "strong": 0,
-      "constraint": 24,
+      "constraint": 23,
       "fallback": 0,
-      "discouraged": 79,
-      "none": 17
+      "discouraged": 80,
+      "none": 19
     },
     "best_widgets": {
-      "shui:InstancesSelectEditor": 57,
+      "shui:InstancesSelectEditor": 58,
       "shui:TextFieldEditor": 27,
-      "shui:TextFieldWithLangEditor": 16,
+      "shui:TextFieldWithLangEditor": 15,
       "shui:DateTimePickerEditor": 3
     },
     "normalization": {
@@ -69,23 +69,26 @@
   },
   "dcat-ap-nl": {
     "profile": [
+      "dcat-ap-nl-SHACL-aanbevolen.ttl",
       "dcat-ap-nl-SHACL-klassebereik-codelijsten.ttl",
       "dcat-ap-nl-SHACL-klassebereik.ttl",
-      "dcat-ap-nl-SHACL.ttl"
+      "dcat-ap-nl-SHACL.ttl",
+      "dcat-ap-SHACL.ttl"
     ],
     "extra_scoring": [],
-    "property_shapes": 42,
+    "property_shapes": 141,
     "bands": {
       "native": 0,
       "strong": 0,
-      "constraint": 0,
+      "constraint": 3,
       "fallback": 0,
-      "discouraged": 21,
-      "none": 21
+      "discouraged": 131,
+      "none": 7
     },
     "best_widgets": {
-      "shui:InstancesSelectEditor": 18,
-      "shui:TextFieldEditor": 3
+      "shui:InstancesSelectEditor": 91,
+      "shui:TextFieldEditor": 40,
+      "shui:NumberFieldEditor": 3
     },
     "normalization": {
       "cast_min": 0,
@@ -94,7 +97,10 @@
     },
     "data_only_scores_not_evaluated": 22,
     "failed_shapes": [],
-    "dangling_property_shapes": [],
+    "dangling_property_shapes": [
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DataServiceShape/dc08f4dca4377fade57f89454e3fa06a8389d314",
+      "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DataServiceShape/eb3ac4e4fdde2e2588a9502c5956060a18c5c99f"
+    ],
     "validation_errors": 0,
     "ill_typed_literals": 0
   }

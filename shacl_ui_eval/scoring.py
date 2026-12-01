@@ -28,31 +28,45 @@ def load_scoring_graph(widgets_dir: Path) -> Graph:
     return g
 
 
+def _focus_keys(shapes: Graph, node_shape: Node) -> list[Node]:
+    """The target classes of a node shape, or the node shape itself if it has none."""
+    return sorted(shapes.objects(node_shape, SH.targetClass), key=str) or [node_shape]
+
+
 def aggregate_property_shapes(shapes: Graph) -> Graph:
-    """Merge property shapes of the same node shape with the same (IRI) path.
+    """Merge the property shapes that apply to the same focus node with the same (IRI) path.
 
     Mirrors the Property UI Component of the rendering model, which combines
-    the constraints of all property shapes sharing a focus node and path, so
-    that layered profiles (constraints split over several files) are scored
-    as a whole. Property shapes with complex paths are left as they are.
+    the property shapes that share a focus node and a property path. Without a
+    data graph, the focus node is approximated by the target class of the node
+    shape, so that layered profiles with their own node shapes for the same class
+    (e.g. DCAT-AP-NL on top of DCAT-AP) are scored as a whole. A node shape
+    without sh:targetClass is its own key. The merged property shape is attached
+    to that key. Property shapes without an IRI path are left as they are.
     """
-    groups: dict[tuple[Node, Node], list[Node]] = {}
+    groups: dict[tuple[Node, Node], list[tuple[Node, Node]]] = {}
     for parent, prop in shapes.subject_objects(SH.property):
         path = shapes.value(prop, SH.path)
         if isinstance(path, URIRef):
-            groups.setdefault((parent, path), []).append(prop)
+            for focus in _focus_keys(shapes, parent):
+                groups.setdefault((focus, path), []).append((parent, prop))
     out = Graph()
     out += shapes
-    for (parent, _), members in groups.items():
-        if len(members) < 2:
+    moved: set[tuple[Node, Node]] = set()
+    for (focus, _), members in groups.items():
+        if len(members) == 1 and members[0][0] == focus:
             continue
         merged = BNode()
-        out.add((parent, SH.property, merged))
-        for member in members:
-            for p, o in shapes.predicate_objects(member):
+        out.add((focus, SH.property, merged))
+        for parent, prop in members:
+            for p, o in shapes.predicate_objects(prop):
                 out.add((merged, p, o))
-            out.remove((member, None, None))
-            out.remove((parent, SH.property, member))
+            moved.add((parent, prop))
+    for parent, prop in moved:
+        out.remove((parent, SH.property, prop))
+    for _, prop in moved:
+        if (None, SH.property, prop) not in out:
+            out.remove((prop, None, None))
     return out
 
 

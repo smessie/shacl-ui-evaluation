@@ -1,12 +1,12 @@
 {
-  "freeze_date": "2026-11-30",
-  "freeze_commit": "225b02227b166dd075c14899f11bb9fed1dfff4d",
-  "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261120/",
+  "freeze_date": "2026-12-01",
+  "freeze_commit": "74fd0ec90dbfba580ecb375debe5c20a035e39dd",
+  "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261201/",
   "ui_issues": 103,
   "ui_prs": 65,
-  "ui_prs_merged": 46,
+  "ui_prs_merged": 48,
   "participants": 31,
-  "tf_meetings": 64,
+  "tf_meetings": 65,
   "first_meeting": "2025-08-19",
   "editors_count": 4,
   "widgets_editors": 16,
@@ -39,13 +39,13 @@
   },
   "eval": {
     "dcat-ap-vl": {
-      "property_ui_components": 120,
+      "property_ui_components": 122,
       "native": 0,
       "strong": 0,
-      "constraint": 24,
+      "constraint": 23,
       "fallback": 0,
-      "discouraged": 79,
-      "none": 17,
+      "discouraged": 80,
+      "none": 19,
       "dropped_max_n": 48
     },
     "dcat-ap-eu": {
@@ -59,25 +59,25 @@
       "dropped_max_n": 0
     },
     "dcat-ap-nl": {
-      "property_ui_components": 42,
+      "property_ui_components": 141,
       "native": 0,
       "strong": 0,
-      "constraint": 0,
+      "constraint": 3,
       "fallback": 0,
-      "discouraged": 21,
-      "none": 21,
+      "discouraged": 131,
+      "none": 7,
       "dropped_max_n": 0
     }
   },
   "data_only_scores": 22,
-  "agenda_commit": "d460d9e18a993e0b8131cd6dbf844c3e341fbcff",
+  "agenda_commit": "be1082a0f51f66b12d6239e8909566043a9827fe",
   "eval_proposed": {
     "dcat-ap-vl": {
-      "property_ui_components": 120,
+      "property_ui_components": 122,
       "native": 0,
       "strong": 0,
       "constraint": 115,
-      "fallback": 5,
+      "fallback": 7,
       "discouraged": 0,
       "none": 0,
       "dropped_max_n": 48
@@ -93,11 +93,11 @@
       "dropped_max_n": 0
     },
     "dcat-ap-nl": {
-      "property_ui_components": 42,
+      "property_ui_components": 141,
       "native": 0,
       "strong": 0,
-      "constraint": 21,
-      "fallback": 21,
+      "constraint": 141,
+      "fallback": 0,
       "discouraged": 0,
       "none": 0,
       "dropped_max_n": 0

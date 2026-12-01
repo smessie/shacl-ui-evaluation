@@ -102,3 +102,37 @@ def test_layers_with_same_node_shape_and_path_are_merged(scoring):
     assert len(props) == 2
     kind = next(p for p in props if (p, SH.path, URIRef("http://example.org/kind")) in shapes)
     assert (SHUI.EnumSelectEditor, 30) in candidates(kind, shapes, scoring)
+
+
+def test_node_shapes_with_the_same_target_class_and_path_are_merged(scoring):
+    # A layered profile (e.g. DCAT-AP-NL on top of DCAT-AP) uses its own node shape
+    # for the same class; both apply to the same focus node.
+    from shacl_ui_eval.scoring import aggregate_property_shapes
+    layered = Graph().parse(data=PREFIXES + """
+        ex:Base sh:targetClass ex:C ; sh:property [ sh:path ex:kind ; sh:in ( ex:a ex:b ) ] .
+        ex:Layer sh:targetClass ex:C ; sh:property [ sh:path ex:kind ; sh:minCount 1 ] .
+    """, format="turtle")
+    shapes = prepare_shapes(aggregate_property_shapes(layered))
+    [kind] = property_shapes(shapes)
+    assert (URIRef("http://example.org/C"), SH.property, kind) in shapes
+    assert (kind, SH.minCount, None) in shapes
+    assert (SHUI.EnumSelectEditor, 30) in candidates(kind, shapes, scoring)
+
+
+def test_node_shape_with_two_target_classes_gives_a_component_per_class():
+    from shacl_ui_eval.scoring import aggregate_property_shapes
+    shapes = prepare_shapes(aggregate_property_shapes(Graph().parse(data=PREFIXES + """
+        ex:S sh:targetClass ex:C, ex:D ; sh:property [ sh:path ex:p ; sh:datatype xsd:string ] .
+    """, format="turtle")))
+    props = property_shapes(shapes)
+    assert len(props) == 2
+    assert {shapes.value(predicate=SH.property, object=p) for p in props} == {
+        URIRef("http://example.org/C"), URIRef("http://example.org/D")}
+
+
+def test_dangling_property_shape_stays_on_its_node_shape():
+    from shacl_ui_eval.scoring import aggregate_property_shapes
+    shapes = aggregate_property_shapes(Graph().parse(data=PREFIXES + """
+        ex:S sh:targetClass ex:C ; sh:property ex:missing, [ sh:path ex:p ] .
+    """, format="turtle"))
+    assert (URIRef("http://example.org/S"), SH.property, URIRef("http://example.org/missing")) in shapes

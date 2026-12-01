@@ -32,7 +32,7 @@ def test_evaluate_profile_writes_csv_and_summary(tmp_path):
     by_path = {r["path"]: r for r in rows}
     assert by_path["http://example.org/kind"]["best_widget"] == "shui:EnumSelectEditor"
     assert by_path["http://example.org/kind"]["band"] == "native"
-    assert by_path["http://example.org/flag"]["node_shape"] == "http://example.org/S"
+    assert by_path["http://example.org/flag"]["focus"] == "http://example.org/S"
     assert by_path["http://example.org/flag"]["best_widget"] == "shui:BooleanEditor"
 
     summary = json.loads((tmp_path / "summary.json").read_text())["toy"]
