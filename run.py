@@ -67,6 +67,7 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
             "n_candidates": len(result),
         })
 
+    rows.sort(key=lambda r: (r["focus"], r["path"]))
     out.mkdir(parents=True, exist_ok=True)
     with (out / f"{name}.csv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]) if rows else ["focus"])

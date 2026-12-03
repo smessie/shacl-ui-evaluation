@@ -35,6 +35,8 @@ for p in vl eu nl; do .venv/bin/python run.py --profile profiles/$p/*.ttl --name
 
 Widgets are selected as for a new, empty form: the score function of the specification is evaluated without a focus node, so only `shui:shapesGraphShape` matchers are checked against the shapes graph: a widget score that has only a `shui:dataGraphShape` never matches, and an accept matcher that has only a `shui:dataGraphShape` accepts. As an approximation of the property UI component, which combines the property shapes that share a focus node and a path, property shapes are merged first per target class (`sh:targetClass` of their node shape, or the node shape itself if it has none) and path. Constraints that a layered profile spreads over its own node shapes and those of its base profile are thus scored together. `sh:property` references to nodes without any triples are reported as dangling and not scored. Widgets pinned with `shui:editor` or `shui:viewer` are not considered, as none of the profiles declares one. Each component is assigned the band of its best-scoring widget, using the score conventions of the specification (30 native, 20 strong, 10 constraint, 1 fallback, 0 discouraged, none).
 
+The scoring code also supports an existing value (a focus node in a data graph) and restricting the widgets to editors or viewers (`candidates(..., value=, data=, mode=)`). This case is covered by unit tests (`tests/test_values.py`) but is not used for the profile results.
+
 `collect_facts.py` needs the [GitHub CLI](https://cli.github.com/) (`gh`) and a clone of `w3c/data-shapes` with the `agenda` branch fetched.
 
 ## License

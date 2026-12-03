@@ -96,3 +96,19 @@ ex:S a sh:NodeShape ; sh:property [ sh:path ex:untyped ] .
     assert base["bands"]["none"] == 1
     assert proposed["bands"]["fallback"] == 1
     assert proposed["extra_scoring"] == ["extra.ttl"]
+
+
+def test_csv_rows_are_sorted_by_focus_and_path(tmp_path):
+    # Blank property shapes are skolemized with random IRIs; the CSV must not depend on them.
+    profile = tmp_path / "s.ttl"
+    profile.write_text("""
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:B sh:targetClass ex:Y ; sh:property [ sh:path ex:p3 ] , [ sh:path ex:p1 ] , [ sh:path ex:p5 ] .
+ex:A sh:targetClass ex:X ; sh:property [ sh:path ex:p4 ] , [ sh:path ex:p2 ] , [ sh:path ex:p6 ] .
+""")
+    evaluate_profile(WIDGETS, [profile], "sorted", tmp_path)
+    rows = list(csv.DictReader((tmp_path / "sorted.csv").open()))
+    keys = [(r["focus"], r["path"]) for r in rows]
+    assert len(keys) == 6
+    assert keys == sorted(keys)

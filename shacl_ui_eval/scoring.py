@@ -1,11 +1,12 @@
-"""SHACL UI score function without a focus node.
+"""SHACL UI score function.
 
 Implements the Validation, Matcher, Accept and Score functions of the SHACL 1.2
-UI specification (section "Scoring System", frozen commit in freeze.md) for
-the case where no focus node is given, i.e. widget selection for a new,
-empty form: only shui:shapesGraphShape matchers are evaluated, against the
-property shape in the shapes graph. A matcher with a shui:dataGraphShape and
-no shui:shapesGraphShape never matches in this mode.
+UI specification (section "Scoring System", frozen commit in freeze.md).
+Without a focus node (widget selection for a new, empty form), only
+shui:shapesGraphShape matchers are evaluated, against the property shape in
+the shapes graph; a matcher with a shui:dataGraphShape and no
+shui:shapesGraphShape never matches. With a focus node (an existing value),
+the value is also validated against the shui:dataGraphShape in the data graph.
 """
 
 import logging
@@ -18,6 +19,10 @@ from rdflib.term import Node
 
 SHUI = Namespace("http://www.w3.org/ns/shacl-ui/")
 log = logging.getLogger(__name__)
+WIDGET_KINDS = {
+    "editor": (SHUI.SingleEditor, SHUI.MultiEditor),
+    "viewer": (SHUI.SingleViewer, SHUI.MultiViewer),
+}
 
 
 def load_scoring_graph(widgets_dir: Path) -> Graph:
@@ -122,21 +127,47 @@ class _Validator:
         }
 
 
-def _matches(matcher: Node, prop_shape: Node, validator: _Validator) -> bool:
+class _ValueValidator:
+    """Validation function for a focus node (the value) against a data-graph shape."""
+
+    def __init__(self, value: Node, data: Graph, scoring: Graph):
+        self.value, self.data, self.scoring = value, data, scoring
+        self.results: dict[Node, bool] = {}
+
+    def conforms(self, shape: Node) -> bool:
+        if shape not in self.results:
+            shapes_graph = Graph()
+            shapes_graph += self.scoring
+            shapes_graph.add((shape, SH.targetNode, self.value))
+            data = Graph()
+            data += self.data
+            conforms, _, _ = validate(data, shacl_graph=shapes_graph)
+            self.results[shape] = bool(conforms)
+        return self.results[shape]
+
+
+def _matches(matcher: Node, prop_shape: Node, validator: _Validator,
+             value: "_ValueValidator | None" = None) -> bool:
     scoring = validator.scoring
     shapes_shapes = list(scoring.objects(matcher, SHUI.shapesGraphShape))
     data_shapes = list(scoring.objects(matcher, SHUI.dataGraphShape))
-    if data_shapes and not shapes_shapes:
+    if value is None and data_shapes and not shapes_shapes:
         return False
-    return all(validator.conforms(prop_shape, s) for s in shapes_shapes)
+    if not all(validator.conforms(prop_shape, s) for s in shapes_shapes):
+        return False
+    if value is None:
+        return True
+    return all(value.conforms(s) for s in data_shapes)
 
 
-def _accepted(widget: Node, prop_shape: Node, validator: _Validator) -> bool:
+def _accepted(widget: Node, prop_shape: Node, validator: _Validator,
+              value: "_ValueValidator | None" = None) -> bool:
     matchers = [m for m in validator.scoring.subjects(SHUI.widget, widget)
                 if (m, RDF.type, SHUI.WidgetAcceptMatcher) in validator.scoring]
     # Accept function without a focus node: a matcher without a shui:shapesGraphShape accepts.
     return all(
-        (m, SHUI.shapesGraphShape, None) not in validator.scoring or _matches(m, prop_shape, validator)
+        (value is None and (m, SHUI.shapesGraphShape, None) not in validator.scoring)
+        or _matches(m, prop_shape, validator, value)
         for m in matchers
     )
 
@@ -149,10 +180,19 @@ def data_only_scores(scoring: Graph) -> int:
 
 
 def candidates(prop_shape: Node, shapes: Graph, scoring: Graph,
-               validator: _Validator | None = None) -> list[tuple[URIRef, int]]:
+               validator: _Validator | None = None, value: Node | None = None,
+               data: Graph | None = None, mode: str | None = None) -> list[tuple[URIRef, int]]:
+    """Score function. Without `value`, as for a new, empty form; with `value`, the
+    focus node is that value node in `data` (the data graph). `mode` "editor" or
+    "viewer" restricts the widgets to editors or viewers; None keeps both."""
     validator = validator or _Validator(shapes, scoring)
+    value_validator = None if value is None else _ValueValidator(value, data if data is not None else Graph(), scoring)
     scores = []
+    kinds = WIDGET_KINDS.get(mode)
     for s in set(scoring.subjects(RDF.type, SHUI.WidgetScore)):
+        widget = scoring.value(s, SHUI.widget)
+        if kinds and not any((widget, RDF.type, kind) in scoring for kind in kinds):
+            continue
         scores.append((int(scoring.value(s, SHUI.score)), scoring.value(s, SHUI.widget), s))
     scores.sort(key=lambda t: (-t[0], str(t[1])))
 
@@ -161,7 +201,8 @@ def candidates(prop_shape: Node, shapes: Graph, scoring: Graph,
     for score, widget, matcher in scores:
         if widget in seen:
             continue
-        if _matches(matcher, prop_shape, validator) and _accepted(widget, prop_shape, validator):
+        if (_matches(matcher, prop_shape, validator, value_validator)
+                and _accepted(widget, prop_shape, validator, value_validator)):
             results.append((widget, score))
             seen.add(widget)
     return results
