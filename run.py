@@ -15,7 +15,7 @@ from rdflib.namespace import SH
 
 from shacl_ui_eval.normalize import normalize_counts
 from shacl_ui_eval.scoring import (
-    SHUI, _Validator, aggregate_property_shapes, band, candidates, data_only_scores,
+    SHUI, _Validator, add_scoring_file, aggregate_property_shapes, band, candidates, data_only_scores,
     load_scoring_graph, prepare_shapes, property_shapes,
 )
 
@@ -23,7 +23,7 @@ from shacl_ui_eval.scoring import (
 # these are counted in summary.json ("ill_typed_literals") instead of logged
 logging.getLogger("rdflib.term").setLevel(logging.CRITICAL)
 
-BANDS = ["native", "strong", "constraint", "fallback", "discouraged", "none"]
+BANDS = ["enforcing", "native", "strong", "constraint", "fallback", "discouraged", "none"]
 
 
 def _compact(node) -> str:
@@ -35,7 +35,7 @@ def evaluate_profile(widgets: Path, profiles: list[Path], name: str, out: Path, 
                      extra_scoring: list[Path] | None = None) -> dict:
     scoring = load_scoring_graph(widgets)
     for extra in extra_scoring or []:
-        scoring.parse(extra)
+        add_scoring_file(scoring, extra)
     shapes = Graph()
     for profile in profiles:
         shapes.parse(profile)

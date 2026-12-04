@@ -1,0 +1,119 @@
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX shui: <http://www.w3.org/ns/shacl-ui/>
+PREFIX eval: <https://github.com/smessie/shacl-ui-evaluation#>
+
+# Proposed changes to the built-in widget scores, as posted on w3c/data-shapes#1480
+# (https://github.com/w3c/data-shapes/issues/1480#issuecomment-7383284685), in reply to PR #1481.
+# `X eval:replaces Y` removes the built-in matcher Y before X is added (see run.py --extra-scoring).
+# Bands 30/20/10/1/0, plus 40 for constraint-enforcing matches (sh:in). Shapes-graph conditions decide when there is no value;
+# data-graph conditions then refine the choice once a value exists.
+
+# 1. sh:class: AutoCompleteEditor 10. REPLACES shui:autoCompleteEditorScore10, which also required sh:nodeKind sh:IRI.
+#    A literal can never conform to sh:class (SHACL 1.2 Core), so no literal guard is needed.
+#    Excluded for sh:nodeKind sh:BlankNode: auto-complete links existing IRIs.
+shui:autoCompleteEditorScore10
+    eval:replaces shui:autoCompleteEditorScore10 ;
+    a shui:WidgetScore ;
+    shui:widget shui:AutoCompleteEditor ;
+    shui:score 10 ;
+    shui:shapesGraphShape shui:hasClassConstraint, shui:hasNoNodeKindBlankNodeConstraint ;
+    shui:dataGraphShape shui:isIRI ;
+.
+
+# 2. shui:searchQuery: AutoCompleteEditor 20 (as the spec text already says; the widget file lacks it).
+shui:autoCompleteEditorScore20SearchQuery
+    a shui:WidgetScore ;
+    shui:widget shui:AutoCompleteEditor ;
+    shui:score 20 ;
+    shui:shapesGraphShape shui:hasSearchQueryConstraint ;
+    shui:dataGraphShape shui:isIRI ;
+.
+
+# 3. sh:rootClass: SubClassEditor 20, so it beats AutoCompleteEditor (10) when sh:class is also present.
+shui:subClassEditorScore20
+    a shui:WidgetScore ;
+    shui:widget shui:SubClassEditor ;
+    shui:score 20 ;
+    shui:shapesGraphShape shui:hasRootClassConstraint ;
+    shui:dataGraphShape shui:isIRI ;
+.
+
+# 4. sh:nodeKind sh:BlankNodeOrIRI without sh:class: IRIEditor 10.
+#    Without a value the shapes graph decides; with a blank-node value the data graph rules it out,
+#    the accept matcher (shui:isIRI) rejects it, and shui:blankNodeEditorScore1 applies.
+#    No BlankNodeEditor score with a shapes-graph condition: it would also fire without a value, and at
+#    an equal score the tie-break by widget IRI (BlankNodeEditor < IRIEditor) would make a read-only
+#    widget the default for an empty field.
+shui:iriEditorScore10BlankNodeOrIRI
+    a shui:WidgetScore ;
+    shui:widget shui:IRIEditor ;
+    shui:score 10 ;
+    shui:shapesGraphShape shui:hasNodeKindBlankNodeOrIRIConstraint, shui:hasNoClassConstraint ;
+    shui:dataGraphShape shui:isIRI ;
+.
+
+# 5. sh:class with sh:nodeKind sh:BlankNode: no InstancesSelectEditor either (its accept matcher takes IRIs only).
+#    REPLACES shui:instancesSelectEditorScore0.
+shui:instancesSelectEditorScore0
+    eval:replaces shui:instancesSelectEditorScore0 ;
+    a shui:WidgetScore ;
+    shui:widget shui:InstancesSelectEditor ;
+    shui:score 0 ;
+    shui:shapesGraphShape shui:hasClassConstraint, shui:hasNoNodeKindBlankNodeConstraint ;
+.
+
+# 6. DetailsEditor: selectable but only the default when no other widget fits (pin it to make it the default).
+#    REPLACES shui:detailsEditorScore0, which had only a data-graph condition and was therefore never offered
+#    for a new value. The DetailsEditor sorts before the IRI and InstancesSelect editors, so it would win any
+#    tie at 0; hence the IRIEditor's generic score moves to 1.
+shui:detailsEditorScore0
+    eval:replaces shui:detailsEditorScore0 ;
+    a shui:WidgetScore ;
+    shui:widget shui:DetailsEditor ;
+    shui:score 0 ;
+    shui:shapesGraphShape shui:hasResourceConstraint ;
+    shui:dataGraphShape shui:isIRIOrBlankNode ;
+.
+
+# 7. REPLACES shui:iriEditorScore0: "can technically edit the value" is band 1.
+shui:iriEditorScore1
+    eval:replaces shui:iriEditorScore0 ;
+    a shui:WidgetScore ;
+    shui:widget shui:IRIEditor ;
+    shui:score 1 ;
+    shui:dataGraphShape shui:isIRI ;
+.
+
+# Helper shapes (to add to score-shapes.ttl; list branches as in #1481 to be added)
+shui:hasNoNodeKindBlankNodeConstraint
+    a sh:NodeShape ;
+    sh:property [ sh:path sh:nodeKind ; sh:not [ sh:in ( sh:BlankNode ) ] ] ;
+.
+shui:hasNodeKindBlankNodeOrIRIConstraint
+    a sh:NodeShape ;
+    sh:property [ sh:path sh:nodeKind ; sh:minCount 1 ; sh:hasValue sh:BlankNodeOrIRI ] ;
+.
+shui:hasSearchQueryConstraint
+    a sh:NodeShape ;
+    sh:property [ sh:path shui:searchQuery ; sh:minCount 1 ] ;
+.
+shui:hasResourceConstraint
+    a sh:NodeShape ;
+    sh:or (
+        [ sh:property [ sh:path sh:class ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path sh:node ; sh:minCount 1 ] ]
+        [ sh:property [ sh:path sh:nodeKind ; sh:minCount 1 ; sh:in ( sh:IRI sh:BlankNode sh:BlankNodeOrIRI ) ] ]
+    ) ;
+.
+
+# 8. sh:in: EnumSelectEditor 40. REPLACES shui:enumSelectEditorScore30.
+#    Band 40 (constraint-enforcing match; sh:in is its only built-in member for now): the widget built for choosing
+#    from that set must beat a native match for an existing value (e.g. TextFieldEditor 30 for a string,
+#    DatePickerEditor 30 for an xsd:date), which at 30 it only did through the tie-break by widget IRI.
+shui:enumSelectEditorScore40
+    eval:replaces shui:enumSelectEditorScore30 ;
+    a shui:WidgetScore ;
+    shui:widget shui:EnumSelectEditor ;
+    shui:score 40 ;
+    shui:shapesGraphShape shui:hasInConstraint ;
+.

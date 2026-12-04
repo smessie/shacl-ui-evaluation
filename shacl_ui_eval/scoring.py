@@ -18,6 +18,7 @@ from rdflib.namespace import RDF, SH
 from rdflib.term import Node
 
 SHUI = Namespace("http://www.w3.org/ns/shacl-ui/")
+EVAL = Namespace("https://github.com/smessie/shacl-ui-evaluation#")
 log = logging.getLogger(__name__)
 WIDGET_KINDS = {
     "editor": (SHUI.SingleEditor, SHUI.MultiEditor),
@@ -31,6 +32,21 @@ def load_scoring_graph(widgets_dir: Path) -> Graph:
         if path.name != "score-validator.ttl":
             g.parse(path)
     return g
+
+
+def add_scoring_file(scoring: Graph, path: Path) -> Graph:
+    """Add a file of widget matchers to the scoring graph.
+
+    `X eval:replaces Y` first removes the built-in matcher Y (all its triples);
+    X may be Y itself (redefinition) or a blank node (removal without successor).
+    """
+    extra = Graph().parse(path)
+    for old in set(extra.objects(None, EVAL.replaces)):
+        scoring.remove((old, None, None))
+    for triple in extra:
+        if triple[1] != EVAL.replaces:
+            scoring.add(triple)
+    return scoring
 
 
 def _focus_keys(shapes: Graph, node_shape: Node) -> list[Node]:
@@ -211,6 +227,8 @@ def candidates(prop_shape: Node, shapes: Graph, scoring: Graph,
 def band(score: int | None) -> str:
     if score is None:
         return "none"
+    if score >= 40:
+        return "enforcing"
     if score >= 30:
         return "native"
     if score >= 20:

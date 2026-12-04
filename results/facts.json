@@ -2,8 +2,8 @@
   "freeze_date": "2026-12-01",
   "freeze_commit": "74fd0ec90dbfba580ecb375debe5c20a035e39dd",
   "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261201/",
-  "ui_issues": 103,
-  "ui_prs": 65,
+  "ui_issues": 104,
+  "ui_prs": 66,
   "ui_prs_merged": 48,
   "participants": 31,
   "tf_meetings": 65,
@@ -40,6 +40,7 @@
   "eval": {
     "dcat-ap-vl": {
       "property_ui_components": 122,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 23,
@@ -50,6 +51,7 @@
     },
     "dcat-ap-eu": {
       "property_ui_components": 131,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,
@@ -60,6 +62,7 @@
     },
     "dcat-ap-nl": {
       "property_ui_components": 141,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,
@@ -74,31 +77,34 @@
   "eval_proposed": {
     "dcat-ap-vl": {
       "property_ui_components": 122,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 115,
-      "fallback": 7,
-      "discouraged": 0,
-      "none": 0,
+      "constraint": 93,
+      "fallback": 0,
+      "discouraged": 22,
+      "none": 7,
       "dropped_max_n": 48
     },
     "dcat-ap-eu": {
       "property_ui_components": 131,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 131,
+      "constraint": 93,
       "fallback": 0,
-      "discouraged": 0,
+      "discouraged": 38,
       "none": 0,
       "dropped_max_n": 0
     },
     "dcat-ap-nl": {
       "property_ui_components": 141,
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 141,
+      "constraint": 101,
       "fallback": 0,
-      "discouraged": 0,
+      "discouraged": 40,
       "none": 0,
       "dropped_max_n": 0
     }

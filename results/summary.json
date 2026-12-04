@@ -6,6 +6,7 @@
     "extra_scoring": [],
     "property_shapes": 122,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 23,
@@ -38,6 +39,7 @@
     "extra_scoring": [],
     "property_shapes": 131,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,
@@ -78,6 +80,7 @@
     "extra_scoring": [],
     "property_shapes": 141,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
       "constraint": 3,

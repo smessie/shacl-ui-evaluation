@@ -4,23 +4,21 @@
       "DCAT-AP-VL-SHACL.ttl"
     ],
     "extra_scoring": [
-      "a-class.ttl",
-      "b-literal.ttl",
-      "c-blank-node-or-iri.ttl",
-      "f-fallback.ttl"
+      "issue-1480.ttl"
     ],
     "property_shapes": 122,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 115,
-      "fallback": 7,
-      "discouraged": 0,
-      "none": 0
+      "constraint": 93,
+      "fallback": 0,
+      "discouraged": 22,
+      "none": 7
     },
     "best_widgets": {
       "shui:AutoCompleteEditor": 58,
-      "shui:TextFieldEditor": 34,
+      "shui:TextFieldEditor": 27,
       "shui:TextFieldWithLangEditor": 15,
       "shui:IRIEditor": 12,
       "shui:DateTimePickerEditor": 3
@@ -30,7 +28,7 @@
       "cast_max": 0,
       "dropped_max_n": 48
     },
-    "data_only_scores_not_evaluated": 22,
+    "data_only_scores_not_evaluated": 21,
     "failed_shapes": [],
     "dangling_property_shapes": [],
     "validation_errors": 0,
@@ -42,18 +40,16 @@
       "ranges.ttl"
     ],
     "extra_scoring": [
-      "a-class.ttl",
-      "b-literal.ttl",
-      "c-blank-node-or-iri.ttl",
-      "f-fallback.ttl"
+      "issue-1480.ttl"
     ],
     "property_shapes": 131,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 131,
+      "constraint": 93,
       "fallback": 0,
-      "discouraged": 0,
+      "discouraged": 38,
       "none": 0
     },
     "best_widgets": {
@@ -67,7 +63,7 @@
       "cast_max": 0,
       "dropped_max_n": 0
     },
-    "data_only_scores_not_evaluated": 22,
+    "data_only_scores_not_evaluated": 21,
     "failed_shapes": [],
     "dangling_property_shapes": [
       "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DatasetShape/4918ff7a6c1c4b0eea6403dca4b992b87ee1f4ab",
@@ -88,32 +84,31 @@
       "dcat-ap-SHACL.ttl"
     ],
     "extra_scoring": [
-      "a-class.ttl",
-      "b-literal.ttl",
-      "c-blank-node-or-iri.ttl",
-      "f-fallback.ttl"
+      "issue-1480.ttl"
     ],
     "property_shapes": 141,
     "bands": {
+      "enforcing": 0,
       "native": 0,
       "strong": 0,
-      "constraint": 141,
+      "constraint": 101,
       "fallback": 0,
-      "discouraged": 0,
+      "discouraged": 40,
       "none": 0
     },
     "best_widgets": {
       "shui:AutoCompleteEditor": 91,
-      "shui:TextFieldEditor": 40,
+      "shui:TextFieldEditor": 39,
       "shui:IRIEditor": 7,
-      "shui:NumberFieldEditor": 3
+      "shui:NumberFieldEditor": 3,
+      "shui:DetailsEditor": 1
     },
     "normalization": {
       "cast_min": 0,
       "cast_max": 0,
       "dropped_max_n": 0
     },
-    "data_only_scores_not_evaluated": 22,
+    "data_only_scores_not_evaluated": 21,
     "failed_shapes": [],
     "dangling_property_shapes": [
       "https://semiceu.github.io/DCAT-AP/releases/3.0.1#dcat:DataServiceShape/dc08f4dca4377fade57f89454e3fa06a8389d314",

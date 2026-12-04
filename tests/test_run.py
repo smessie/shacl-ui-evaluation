@@ -98,6 +98,43 @@ ex:S a sh:NodeShape ; sh:property [ sh:path ex:untyped ] .
     assert proposed["extra_scoring"] == ["extra.ttl"]
 
 
+REPLACING = """
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shui: <http://www.w3.org/ns/shacl-ui/> .
+@prefix eval: <https://github.com/smessie/shacl-ui-evaluation#> .
+# redefine a built-in score under the same IRI (no longer requires sh:nodeKind sh:IRI)
+shui:autoCompleteEditorScore10 eval:replaces shui:autoCompleteEditorScore10 ;
+    a shui:WidgetScore ; shui:widget shui:AutoCompleteEditor ; shui:score 10 ;
+    shui:shapesGraphShape shui:hasClassConstraint .
+# remove a built-in score without a successor
+[] eval:replaces shui:instancesSelectEditorScore0 .
+"""
+
+
+def test_extra_scoring_files_can_replace_built_in_scores(tmp_path):
+    profile = tmp_path / "p.ttl"
+    profile.write_text("""
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/> .
+ex:S a sh:NodeShape ; sh:property [ sh:path ex:link ; sh:class ex:C ] .
+""")
+    extra = tmp_path / "replacing.ttl"
+    extra.write_text(REPLACING)
+    evaluate_profile(WIDGETS, [profile], "replaced", tmp_path, extra_scoring=[extra])
+    [row] = list(csv.DictReader((tmp_path / "replaced.csv").open()))
+    assert row["best_widget"] == "shui:AutoCompleteEditor"
+    assert row["best_score"] == "10"
+    assert row["n_candidates"] == "1"  # InstancesSelectEditor at 0 is gone
+
+
+def test_band_40_is_reported_separately(tmp_path):
+    from run import BANDS
+    from shacl_ui_eval.scoring import band
+    assert band(40) == "enforcing"
+    assert band(30) == "native"
+    assert BANDS[0] == "enforcing"
+
+
 def test_csv_rows_are_sorted_by_focus_and_path(tmp_path):
     # Blank property shapes are skolemized with random IRIs; the CSV must not depend on them.
     profile = tmp_path / "s.ttl"
