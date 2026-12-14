@@ -70,6 +70,17 @@
       "discouraged": 131,
       "none": 7,
       "dropped_max_n": 0
+    },
+    "era": {
+      "property_ui_components": 1081,
+      "enforcing": 0,
+      "native": 21,
+      "strong": 250,
+      "constraint": 657,
+      "fallback": 0,
+      "discouraged": 101,
+      "none": 52,
+      "dropped_max_n": 0
     }
   },
   "data_only_scores": 22,
@@ -106,6 +117,17 @@
       "fallback": 0,
       "discouraged": 40,
       "none": 0,
+      "dropped_max_n": 0
+    },
+    "era": {
+      "property_ui_components": 1081,
+      "enforcing": 21,
+      "native": 0,
+      "strong": 250,
+      "constraint": 747,
+      "fallback": 0,
+      "discouraged": 15,
+      "none": 48,
       "dropped_max_n": 0
     }
   }

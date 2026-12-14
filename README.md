@@ -23,8 +23,10 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest
 for p in vl eu nl; do .venv/bin/python run.py --profile profiles/$p/*.ttl --name dcat-ap-$p; done
+.venv/bin/python run.py --profile profiles/era/*.ttl --name era
 for p in vl eu nl; do .venv/bin/python run.py --profile profiles/$p/*.ttl --name dcat-ap-$p \
   --extra-scoring proposals/*.ttl --out results/proposed; done
+.venv/bin/python run.py --profile profiles/era/*.ttl --name era --extra-scoring proposals/*.ttl --out results/proposed
 .venv/bin/python -I collect_facts.py --repo <path to a w3c/data-shapes clone> \
   --commit 74fd0ec90dbfba580ecb375debe5c20a035e39dd \
   --wd-url https://www.w3.org/TR/2026/WD-shacl12-ui-20261201/ \

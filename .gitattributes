@@ -1,0 +1,2 @@
+# Profiles are unmodified copies of their sources; keep them byte for byte (see profiles/SOURCES.md).
+profiles/** -text

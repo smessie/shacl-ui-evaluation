@@ -116,5 +116,44 @@
     ],
     "validation_errors": 0,
     "ill_typed_literals": 0
+  },
+  "era": {
+    "profile": [
+      "era-shapes.ttl"
+    ],
+    "extra_scoring": [
+      "issue-1480.ttl"
+    ],
+    "property_shapes": 1081,
+    "bands": {
+      "enforcing": 21,
+      "native": 0,
+      "strong": 250,
+      "constraint": 747,
+      "fallback": 0,
+      "discouraged": 15,
+      "none": 48
+    },
+    "best_widgets": {
+      "shui:IRIEditor": 254,
+      "shui:AutoCompleteEditor": 217,
+      "shui:NumberFieldEditor": 172,
+      "shui:BooleanEditor": 172,
+      "shui:TextFieldEditor": 162,
+      "shui:EnumSelectEditor": 21,
+      "shui:DatePickerEditor": 17,
+      "shui:TextFieldWithLangEditor": 12,
+      "shui:DateTimePickerEditor": 6
+    },
+    "normalization": {
+      "cast_min": 0,
+      "cast_max": 0,
+      "dropped_max_n": 0
+    },
+    "data_only_scores_not_evaluated": 21,
+    "failed_shapes": [],
+    "dangling_property_shapes": [],
+    "validation_errors": 0,
+    "ill_typed_literals": 0
   }
 }
