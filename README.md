@@ -50,7 +50,7 @@ The scoring code also supports an existing value (a focus node in a data graph) 
 
 ## License
 
-Code: [MIT](LICENSE). Files in `spec/`, `widgets/` and `profiles/` keep their original licenses.
+Code: [MIT](LICENSE). Files in `spec/` and `widgets/` are under the W3C Software and Document License (see their `LICENSE.md`); files in `profiles/` keep the licenses listed in `profiles/SOURCES.md`.
 
 ### Proposed scores
 
