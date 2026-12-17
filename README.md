@@ -6,7 +6,8 @@ All results refer to the specification snapshot recorded in [`freeze.md`](freeze
 
 ## Paper
 
-This repository accompanies the ESWC 2027 Resource Track paper *SHACL UI: A W3C Vocabulary and Rendering Model for Deriving User Interfaces from SHACL Shapes*,
+The archived release of this repository is the resource described in the paper: a snapshot of the specification, the vocabulary and the widgets at the frozen commit (`spec/`, `widgets/`), with this evaluation.
+It accompanies the ESWC 2027 Resource Track paper *SHACL UI: A W3C Vocabulary and Rendering Model for Deriving User Interfaces from SHACL Shapes*,
 available at <https://smessie.github.io/Article-ESWC2027-SHACL-UI/>.
 
 ## Contents
