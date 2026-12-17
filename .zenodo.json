@@ -1,0 +1,18 @@
+{
+  "title": "SHACL UI evaluation: widget selection of W3C SHACL 1.2 User Interfaces on real-world shapes graphs",
+  "upload_type": "software",
+  "description": "<p>Evaluation of the widget-matching shapes of the W3C SHACL 1.2 User Interfaces specification on real-world application-profile shapes graphs: DCAT-AP Vlaanderen, DCAT-AP 3.0.1, DCAT-AP-NL 3.0 and the shapes of the European Union Agency for Railways (ERA).</p><p>The archive contains a snapshot of the specification and the SHACL UI vocabulary at the frozen commit of 17 December 2026 (spec/), the built-in widgets and their matchers (widgets/), the input shapes graphs (profiles/), the scoring code, the results and the proposed score changes. It accompanies the ESWC 2027 Resource Track paper \"SHACL UI: A W3C Vocabulary and Rendering Model for Deriving User Interfaces from SHACL Shapes\".</p><p>The code is licensed under MIT. Files in spec/, widgets/ and profiles/ keep their original licenses (W3C Software and Document License, and the licenses listed in profiles/SOURCES.md).</p>",
+  "creators": [
+    {
+      "name": "Smessaert, Ieben",
+      "affiliation": "IDLab, Department of Electronics and Information Systems, Ghent University – imec"
+    }
+  ],
+  "license": "mit",
+  "keywords": ["SHACL", "User interfaces", "Form generation", "Widget selection", "W3C standardisation", "RDF"],
+  "related_identifiers": [
+    {"identifier": "https://smessie.github.io/Article-ESWC2027-SHACL-UI/", "relation": "isSupplementTo", "resource_type": "publication-conferencepaper"},
+    {"identifier": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261217/", "relation": "references", "resource_type": "publication-standard"},
+    {"identifier": "https://github.com/w3c/data-shapes/tree/cb1f9f5c766aadeba8b0c5d21e4a3d42c5297f03/shacl12-ui", "relation": "isDerivedFrom", "resource_type": "software"}
+  ]
+}
