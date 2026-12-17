@@ -10,6 +10,8 @@ The archived release of this repository is the resource described in the paper: 
 It accompanies the ESWC 2027 Resource Track paper *SHACL UI: A W3C Vocabulary and Rendering Model for Deriving User Interfaces from SHACL Shapes*,
 available at <https://smessie.github.io/Article-ESWC2027-SHACL-UI/>.
 
+Archived release (v1.0.0): [10.5281/zenodo.25331177](https://doi.org/10.5281/zenodo.25331177); all versions: [10.5281/zenodo.25331176](https://doi.org/10.5281/zenodo.25331176).
+
 ## Contents
 
 | Path | What |
