@@ -1,12 +1,12 @@
 {
-  "freeze_date": "2026-12-01",
-  "freeze_commit": "74fd0ec90dbfba580ecb375debe5c20a035e39dd",
-  "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261201/",
-  "ui_issues": 104,
-  "ui_prs": 66,
-  "ui_prs_merged": 48,
-  "participants": 31,
-  "tf_meetings": 65,
+  "freeze_date": "2026-12-17",
+  "freeze_commit": "cb1f9f5c766aadeba8b0c5d21e4a3d42c5297f03",
+  "wd_url": "https://www.w3.org/TR/2026/WD-shacl12-ui-20261217/",
+  "ui_issues": 122,
+  "ui_prs": 75,
+  "ui_prs_merged": 52,
+  "participants": 34,
+  "tf_meetings": 67,
   "first_meeting": "2025-08-19",
   "editors_count": 4,
   "widgets_editors": 16,
@@ -84,7 +84,7 @@
     }
   },
   "data_only_scores": 22,
-  "agenda_commit": "be1082a0f51f66b12d6239e8909566043a9827fe",
+  "agenda_commit": "b34011227339cbce090bd1fe37e5d653b89e25ee",
   "eval_proposed": {
     "dcat-ap-vl": {
       "property_ui_components": 122,

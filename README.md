@@ -28,9 +28,9 @@ for p in vl eu nl; do .venv/bin/python run.py --profile profiles/$p/*.ttl --name
   --extra-scoring proposals/*.ttl --out results/proposed; done
 .venv/bin/python run.py --profile profiles/era/*.ttl --name era --extra-scoring proposals/*.ttl --out results/proposed
 .venv/bin/python -I collect_facts.py --repo <path to a w3c/data-shapes clone> \
-  --commit 74fd0ec90dbfba580ecb375debe5c20a035e39dd \
-  --wd-url https://www.w3.org/TR/2026/WD-shacl12-ui-20261201/ \
-  --freeze-date 2026-12-01 --agenda-commit be1082a0f51f66b12d6239e8909566043a9827fe
+  --commit cb1f9f5c766aadeba8b0c5d21e4a3d42c5297f03 \
+  --wd-url https://www.w3.org/TR/2026/WD-shacl12-ui-20261217/ \
+  --freeze-date 2026-12-17 --agenda-commit b34011227339cbce090bd1fe37e5d653b89e25ee
 ```
 
 ### Method
